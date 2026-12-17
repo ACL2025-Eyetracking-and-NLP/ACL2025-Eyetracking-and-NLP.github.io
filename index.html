@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="google-site-verification" content="dvwNDbUlnunAZBkr57nGg_yYVIE2AsBY1SU0Al5smAM" />
-  <meta name="description"
-        content="ACL 2025 Tutorial on Eye Tracking and NLP">
-  <meta name="keywords" content="Eye tracking, NLP, AI">
+  <meta name="description" content="ACL 2025 tutorial on eye tracking and NLP by David Reich, Omer Shubi, Lena Jäger and Yevgeni Berzak: eye movements in reading, experimental methods and datasets, gaze-augmented NLP models, and NLP for modeling reading. Slides and reading list.">
+  <meta name="keywords" content="eye tracking, eye movements, reading, NLP, psycholinguistics, ACL 2025, tutorial">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACL 2025 Tutorial: Eye Tracking and NLP</title>
 
@@ -20,13 +19,72 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./static/imgs/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+  <link rel="canonical" href="https://acl2025-eyetracking-and-nlp.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACL 2025 Tutorial: Eye Tracking and NLP">
+  <meta property="og:title" content="ACL 2025 Tutorial: Eye Tracking and NLP">
+  <meta property="og:description" content="ACL 2025 tutorial on eye tracking and NLP by David Reich, Omer Shubi, Lena Jäger and Yevgeni Berzak: eye movements in reading, experimental methods and datasets, gaze-augmented NLP models, and NLP for modeling reading. Slides and reading list.">
+  <meta property="og:url" content="https://acl2025-eyetracking-and-nlp.github.io/">
+  <meta property="og:image" content="https://acl2025-eyetracking-and-nlp.github.io/static/imgs/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ACL 2025 Tutorial: Eye Tracking and NLP">
+  <meta name="twitter:description" content="ACL 2025 tutorial on eye tracking and NLP by David Reich, Omer Shubi, Lena Jäger and Yevgeni Berzak: eye movements in reading, experimental methods and datasets, gaze-augmented NLP models, and NLP for modeling reading. Slides and reading list.">
+  <meta name="twitter:image" content="https://acl2025-eyetracking-and-nlp.github.io/static/imgs/social-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Eye Tracking and NLP: ACL 2025 Tutorial",
+  "description": "ACL 2025 tutorial on eye tracking and NLP by David Reich, Omer Shubi, Lena Jäger and Yevgeni Berzak: eye movements in reading, experimental methods and datasets, gaze-augmented NLP models, and NLP for modeling reading. Slides and reading list.",
+  "url": "https://acl2025-eyetracking-and-nlp.github.io/",
+  "learningResourceType": "Tutorial",
+  "inLanguage": "en",
+  "image": "https://acl2025-eyetracking-and-nlp.github.io/static/imgs/social-card.png",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "David Reich",
+      "url": "https://david.reich.ai"
+    },
+    {
+      "@type": "Person",
+      "name": "Omer Shubi",
+      "url": "https://omershubi.github.io/"
+    },
+    {
+      "@type": "Person",
+      "name": "Lena Jäger",
+      "url": "https://www.cl.uzh.ch/en/research-groups/digital-linguistics/people/group-leader/jaeger.html"
+    },
+    {
+      "@type": "Person",
+      "name": "Yevgeni Berzak",
+      "url": "https://people.csail.mit.edu/berzak/index.html"
+    }
+  ],
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 5: Tutorial Abstracts)"
+  },
+  "sameAs": [
+    "https://aclanthology.org/2025.acl-tutorials.2/"
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.18653/v1/2025.acl-tutorials.2"
+  }
+}
+  </script>
 </head>
 <body>
 
@@ -55,10 +113,10 @@
             <span class="author-block">
               <table>
             <tr>
-                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_david.jpg"></td>
-                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_omer.jpg"></td>
-                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_lena.jpg"></td>
-                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_yevgeni.png"></td>
+                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_david.jpg" alt="David Reich"></td>
+                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_omer.jpg" alt="Omer Shubi"></td>
+                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_lena.jpg" alt="Lena Jäger"></td>
+                <td width="25%" style="text-align: center; padding: 3px"><img width="150px" height="150px" src="static/imgs/profile_yevgeni.png" alt="Yevgeni Berzak"></td>
             </tr>
               <tr>
                 <td width="25%" style="text-align: center"><a href="https://david.reich.ai" style="border-radius: 50%">David Reich</a><sup>1,2</sup></td>
@@ -116,7 +174,7 @@
   <div class="container is-max-desktop has-text-centered">
     <h2 class="title is-3">Resources</h2>
     <div class="buttons is-centered" style="margin-top: 15px;">
-      <a class="button is-link is-light" href="slides/Eye Tracking and NLP ACL 2025 Tutorial no builds.pdf" target="_blank">
+      <a class="button is-link is-light" href="slides/Eye%20Tracking%20and%20NLP%20ACL%202025%20Tutorial%20no%20builds.pdf" target="_blank">
         📑 Tutorial Slides
       </a>
       <a class="button is-link is-light" href="https://us06web.zoom.us/rec/play/IXxvg0OFbzXeSN_WnZJlSOoAelR80-0u48FQjhJZ7W38mH0kOtmAA3ct06qjGgctub0pukbqq6K_CVAb.isn-a5i6mN-oKyiS?eagerLoadZvaPages=sidemenu.billing.plan_management&accessLevel=meeting&canPlayFromShare=true&from=share_recording_detail&continueMode=true&componentName=rec-play&originRequestUrl=https%3A%2F%2Fus06web.zoom.us%2Frec%2Fshare%2FRBqh3FfpLZ9jyv1py41VFHH2IbUh92y16f-Sau0EexhEVKzX7c2IMNFg50BRxCCw.Wj9YT8DdWrkejGYm" target="_blank">
